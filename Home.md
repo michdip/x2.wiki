@@ -1,3 +1,7 @@
+# Das X2 Wiki befindet sich [hier](https://dippoldweb.de/wiki/doku.php?id=de:x2:x2)
+
+
+
 ## Historie
 Die Ursprünge des X2 liegen in der Problemstellung wiederkehrend Befehlsketten auf der Konsole nacheinander zu starten und diese zu überwachen. Dabei musste der Return-Wert des Vorgängers berücksichtigt werden. Mit der Zeit wurden die Scripte, welche die einzelne Ketten zusammengefasst haben immer komplexer und die Übersicht ging verloren.
 Zeitgleich wurde die Systemlandschaft komplexer, so dass die Prozessketten sich über Systemgrenzen hinweg erstreckten. Bei Fehlern war es kaum möglich das entsprechende Log-File (wenn vorhanden) zu finden.
@@ -20,8 +24,6 @@ In der Definitions-Sicht werden Templates und Jobs definiert, erstellt und bearb
 ## Die Oberfläche
 ### Die Anzeigeoptionen
 Die Anzeigeoptionen dienen dazu die eigene Prozessansicht zu optimieren. Hier können Schaltflächen individuell ein- / aus-geblendet werden
-
-![](http://dippoldweb.de/X2/Anzeigeoptionen.png)
 
 Die Optionen im einzelnen von links nach Rechts:
 
@@ -102,52 +104,3 @@ Analog zum nostalgischen Kasseten-Player wird die Ausführung des Templates abge
 **Lupe**
 
 Die Schaltfläche der Lupe öffnet die Ausführungs-Sicht des Templates
-
-## Installation
-Das Installationsverzeichnis kann individuell vergeben werden. 
-
-Zum Beispiel kann es recht offen im Verzeichnis des Apache2 abgelegt werden
-
-$APACHE_DIR = /var/www/html
-$X2_HOME = $APACHE_DIR/X2
-
-### MySQL Datenbank
-1. Erstellen einer Datenbank: `create database x2;`
-2. Erstellen eines DB-User: `create user x2 identified by 'xxxx';`
-3. Rechte vergeben: `grant all privileges on x2.* to x2;`
-4. Rechte flush'en: `flush privileges;`
-
-### Smarty
-`cd $APACHE_DIR`
-
-`git clone https://github.com/smarty-php/smarty.git`
-
-### GraphViz
-
-`wget http://pear.php.net/go-pear.phar`
-
-`php go-pear.phar`
-
-`sudo pear install Image_GraphViz`
-
-in der Datei `/etc/php/7.3/apache2/php.ini` den `include_path = ".:/usr/share/pear"` setzen
-
-### SSH für PHP
-`apt-get install php-ssh2`
-
-### X2 
-`cd $X2_HOME/lib`
-
-`ln -s $APACHE_DIR/smarty/lib smarty`
-
-`mkdir -p $X2_HOME/log $X2_HOME/tmp $X2_HOME/templates/templates_c $X2_HOME/templates/cache`
-
-Die Konfiguration des X2 in den Dateien `$X2_HOME/conf.d/base.conf` `$X2_HOME/conf.d/databases.conf` und `$X2_HOME/conf.d/x2_host.conf`
-
-einen SSH-Key für das X2 Erstellen
-
-`cd $X2_HOME/conf.d`
-
-`ssh-keygen -b 1024 -t rsa`
-
-
